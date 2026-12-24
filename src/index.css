@@ -4,24 +4,36 @@
   color-scheme: dark;
 
   /* Default warm twilight palette — overridden per order in constellation.config.ts */
-  --sky-top: #0d1222;
-  --sky-mid: #161e34;
-  --sky-bottom: #26243a;
-  --horizon-glow: rgba(130, 88, 92, 0.22);
+  --sky-top: #0c1120;
+  --sky-mid: #151d34;
+  --sky-bottom: #232037;
+  --horizon-glow: rgba(146, 98, 92, 0.26);
   --accent-gold: #e8c27a;
-  --accent-gold-strong: #f6daa0;
+  --accent-gold-strong: #f7deaa;
+  --accent-gold-dim: rgba(232, 194, 122, 0.14);
   --accent-soft: #e4a79d;
-  --star-core: #fff8ea;
-  --text-primary: #f7f0e3;
-  --text-muted: #bfb29d;
-  --card-bg: rgba(23, 28, 45, 0.94);
-  --card-border: rgba(232, 194, 122, 0.28);
+  --star-core: #fff9ec;
+  --text-primary: #f7f1e6;
+  --text-muted: #cdc0aa;
+  --text-subtle: #a99d8a;
+
+  /* Layered surface & hairline tokens */
+  --card-bg: rgba(19, 25, 42, 0.94);
+  --card-border: rgba(232, 194, 122, 0.3);
+  --surface-panel: rgba(16, 22, 38, 0.68);
+  --surface-panel-strong: rgba(20, 27, 45, 0.84);
+  --surface-elevated: rgba(26, 34, 56, 0.78);
+  --border-hairline: rgba(232, 194, 122, 0.18);
+  --border-strong: rgba(232, 194, 122, 0.42);
+  --shadow-deep: 0 28px 80px rgba(4, 6, 15, 0.56);
+  --shadow-glow-gold: 0 0 32px rgba(232, 194, 122, 0.18);
 
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --line-duration: 720ms;
   --panel-duration: 420ms;
+  --ease-out-silk: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -31,11 +43,13 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    scrollbar-color: rgba(232, 194, 122, 0.28) transparent;
+    scrollbar-width: thin;
   }
 
   body {
     margin: 0;
-    min-height: 100svh;
+    min-block-size: 100svh;
     background: var(--sky-top);
     color: var(--text-primary);
     overflow-x: clip;
@@ -46,6 +60,11 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   button {
@@ -88,23 +107,101 @@
   font-family: var(--font-body);
 }
 
-/* ── Warm velvet night sky base gradient ── */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Layered velvet twilight sky with diagonal Milky Way warmth ── */
 .sky-surface {
   background:
-    radial-gradient(ellipse 95% 52% at 50% 102%, var(--horizon-glow), transparent 72%),
-    radial-gradient(ellipse 68% 48% at 22% 18%, rgba(56, 68, 108, 0.24), transparent 70%),
-    radial-gradient(ellipse 56% 42% at 80% 24%, rgba(92, 68, 92, 0.16), transparent 68%),
+    radial-gradient(ellipse 90% 48% at 50% 106%, var(--horizon-glow), transparent 72%),
+    radial-gradient(ellipse 64% 44% at 14% 22%, rgba(62, 78, 128, 0.34), transparent 68%),
+    radial-gradient(ellipse 56% 40% at 86% 20%, rgba(108, 76, 102, 0.24), transparent 66%),
+    radial-gradient(ellipse 46% 36% at 84% 78%, rgba(72, 62, 108, 0.26), transparent 70%),
+    radial-gradient(ellipse 50% 34% at 16% 80%, rgba(92, 66, 86, 0.22), transparent 72%),
+    linear-gradient(148deg, transparent 22%, rgba(114, 126, 178, 0.085) 46%, rgba(232, 194, 122, 0.045) 54%, transparent 76%),
     linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--sky-bottom) 100%);
 }
 
-/* Subtle warm glow behind the real-sky circular dome */
+/* Soft luminous halo behind the real-sky circular dome */
 .sky-dome-backdrop {
   background:
-    radial-gradient(circle at 50% 48%, rgba(232, 194, 122, 0.055) 0%, rgba(25, 34, 58, 0.56) 48%, rgba(10, 14, 27, 0.88) 100%);
+    radial-gradient(circle at 50% 48%, rgba(232, 194, 122, 0.07) 0%, rgba(22, 31, 56, 0.68) 52%, rgba(9, 13, 26, 0.92) 100%);
   box-shadow:
-    inset 0 0 60px rgba(7, 10, 20, 0.82),
-    0 24px 80px rgba(5, 8, 18, 0.55),
-    0 0 0 1px rgba(232, 194, 122, 0.16);
+    inset 0 0 68px rgba(6, 9, 20, 0.86),
+    inset 0 0 0 1px rgba(255, 248, 234, 0.05),
+    0 28px 90px rgba(4, 7, 17, 0.62),
+    0 0 70px rgba(232, 194, 122, 0.06),
+    0 0 0 1px rgba(232, 194, 122, 0.2);
+}
+
+/* Subtle frosted heirloom panel used for desktop observatory rails & cards */
+.observatory-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 248, 234, 0.035) 0%, transparent 18%),
+    var(--surface-panel);
+  border: 1px solid var(--border-hairline);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 234, 0.07),
+    var(--shadow-deep);
+  backdrop-filter: blur(16px) saturate(118%);
+}
+
+.observatory-plate {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(232, 194, 122, 0.065) 0%, rgba(16, 22, 38, 0.22) 52%, transparent 74%),
+    linear-gradient(180deg, rgba(255, 248, 234, 0.025) 0%, rgba(10, 14, 26, 0.28) 100%);
+  border: 1px solid rgba(232, 194, 122, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 234, 0.05),
+    0 24px 68px rgba(4, 6, 16, 0.36);
+}
+
+@media (width >= 64rem) {
+  .atlas-stage-plate {
+    position: relative;
+    border-radius: 1.9rem;
+    padding: 1.25rem 1.75rem;
+    background:
+      radial-gradient(circle at 50% 46%, rgba(232, 194, 122, 0.07) 0%, rgba(16, 22, 38, 0.26) 52%, transparent 74%),
+      linear-gradient(180deg, rgba(255, 248, 234, 0.03) 0%, rgba(10, 14, 26, 0.32) 100%);
+    border: 1px solid rgba(232, 194, 122, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 234, 0.06),
+      0 24px 68px rgba(4, 6, 16, 0.38);
+  }
+}
+
+.atlas-corner {
+  position: absolute;
+  inline-size: 14px;
+  block-size: 14px;
+  pointer-events: none;
+  border-color: rgba(232, 194, 122, 0.42);
+}
+
+/* Crisp custom scrollbars for the desktop ledger & modal */
+.quiet-scroll {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 194, 122, 0.24) transparent;
+}
+
+.quiet-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.quiet-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.quiet-scroll::-webkit-scrollbar-thumb {
+  background: rgba(232, 194, 122, 0.24);
+  border-radius: 999px;
+}
+
+.quiet-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 194, 122, 0.42);
 }
 
 /* ── Gentle animations (opt-in only when reduced motion is not requested) ── */
@@ -112,11 +209,11 @@
   0%,
   100% {
     transform: translate(-50%, -50%) scale(0.86);
-    opacity: 0.72;
+    opacity: 0.78;
   }
   50% {
-    transform: translate(-50%, -50%) scale(1.24);
-    opacity: 0.22;
+    transform: translate(-50%, -50%) scale(1.26);
+    opacity: 0.24;
   }
 }
 
@@ -124,11 +221,29 @@
   0%,
   100% {
     transform: scale(1);
-    opacity: 0.92;
+    opacity: 0.9;
   }
   50% {
-    transform: scale(1.1);
+    transform: scale(1.14);
     opacity: 1;
+  }
+}
+
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slow-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
   }
 }
 
@@ -154,7 +269,7 @@
 
 .star-pulse-ring {
   transform: translate(-50%, -50%) scale(1);
-  opacity: 0.48;
+  opacity: 0.5;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -166,21 +281,34 @@
     animation: star-bloom 3.8s ease-in-out infinite;
   }
 
+  .animate-slow-orbit {
+    animation: slow-orbit 120s linear infinite;
+    transform-origin: center;
+  }
+
+  .animate-slow-orbit-reverse {
+    animation: slow-orbit-reverse 180s linear infinite;
+    transform-origin: center;
+  }
+
   .animate-soft-rise {
-    animation: soft-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: soft-rise 680ms var(--ease-out-silk) both;
   }
 
   .animate-soft-fade {
-    animation: soft-fade 500ms ease-out both;
+    animation: soft-fade 480ms ease-out both;
   }
 
   .constellation-line-draw {
-    transition: stroke-dashoffset var(--line-duration) cubic-bezier(0.32, 0.72, 0.22, 1),
+    transition:
+      stroke-dashoffset var(--line-duration) cubic-bezier(0.32, 0.72, 0.22, 1),
       opacity 480ms ease-out;
   }
 
   .motion-paused .animate-star-pulse,
-  .motion-paused .animate-star-bloom {
+  .motion-paused .animate-star-bloom,
+  .motion-paused .animate-slow-orbit,
+  .motion-paused .animate-slow-orbit-reverse {
     animation-play-state: paused;
   }
 }
@@ -191,9 +319,24 @@
   }
 
   .animate-soft-rise,
-  .animate-soft-fade {
+  .animate-soft-fade,
+  .animate-slow-orbit,
+  .animate-slow-orbit-reverse {
     animation: none;
   }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Smooth SPA phase cross-fade via View Transitions API (progressive enhancement) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease-out-silk);
 }
 
 /* ── Native modal <dialog> scroll containment & top-layer transitions ── */
@@ -202,24 +345,31 @@ dialog.memory-dialog {
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--card-border);
-  border-radius: 1.25rem;
-  background: var(--card-bg);
+  border-radius: 1.35rem;
+  background:
+    linear-gradient(180deg, rgba(255, 248, 234, 0.04) 0%, transparent 16%),
+    var(--card-bg);
   color: var(--text-primary);
   box-shadow:
-    0 28px 90px rgba(4, 6, 14, 0.72),
-    0 0 0 1px rgba(255, 248, 234, 0.04) inset;
-  width: min(calc(100vw - 1.5rem), 32.5rem);
-  max-height: min(92dvh, 45rem);
+    0 32px 100px rgba(3, 5, 13, 0.78),
+    0 0 0 1px rgba(255, 248, 234, 0.06) inset,
+    0 0 60px rgba(232, 194, 122, 0.06);
+  inline-size: min(calc(100dvw - 1.5rem), 35rem);
+  max-block-size: min(92dvh, 47rem);
   opacity: 0;
   transition-property: opacity, transform, display, overlay;
   transition-duration: 0.3s;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-timing-function: var(--ease-out-silk);
   transition-behavior: allow-discrete;
+}
+
+dialog.memory-dialog[data-has-photo="false"] {
+  inline-size: min(calc(100dvw - 1.5rem), 31.5rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog.memory-dialog {
-    transform: translateY(10px) scale(0.97);
+    transform: translateY(12px) scale(0.97);
   }
 }
 
@@ -230,7 +380,7 @@ dialog.memory-dialog:modal {
 dialog.memory-dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(6, 9, 18, 0);
+  background-color: rgba(5, 8, 17, 0);
   backdrop-filter: blur(0px);
   transition-property: background-color, backdrop-filter, display, overlay;
   transition-duration: 0.3s;
@@ -243,8 +393,8 @@ dialog.memory-dialog::backdrop {
 }
 
 :is(dialog.memory-dialog[open]):where(:not([data-closing]))::backdrop {
-  background-color: rgba(6, 9, 18, 0.68);
-  backdrop-filter: blur(5px);
+  background-color: rgba(5, 8, 17, 0.74);
+  backdrop-filter: blur(7px);
 }
 
 @starting-style {
@@ -253,7 +403,7 @@ dialog.memory-dialog::backdrop {
   }
 
   :is(dialog.memory-dialog[open]):where(:not([data-closing]))::backdrop {
-    background-color: rgba(6, 9, 18, 0);
+    background-color: rgba(5, 8, 17, 0);
     backdrop-filter: blur(0px);
   }
 }
@@ -265,7 +415,7 @@ dialog.memory-dialog::backdrop {
 
   @starting-style {
     :is(dialog.memory-dialog[open]):where(:not([data-closing])) {
-      transform: translateY(10px) scale(0.97);
+      transform: translateY(12px) scale(0.97);
     }
   }
 }
@@ -277,39 +427,101 @@ dialog.memory-dialog::backdrop {
   }
 }
 
-/* Crisp warm hairline pill buttons */
+/* ── Crisp warm hairline pill & button controls ── */
 .glass-pill {
-  background: rgba(16, 22, 39, 0.62);
-  border: 1px solid rgba(232, 194, 122, 0.22);
-  backdrop-filter: blur(8px);
+  background: rgba(16, 22, 39, 0.68);
+  border: 1px solid rgba(232, 194, 122, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 234, 0.05);
+  backdrop-filter: blur(10px);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    scale 140ms ease-out;
 }
 
-.glass-pill:hover {
-  border-color: rgba(232, 194, 122, 0.48);
-  background: rgba(24, 32, 54, 0.78);
+.glass-pill:hover:not(:disabled) {
+  border-color: rgba(232, 194, 122, 0.52);
+  background: rgba(25, 33, 56, 0.84);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 234, 0.09),
+    0 6px 20px rgba(4, 6, 16, 0.32);
+}
+
+.glass-pill:active:not(:disabled) {
+  scale: 0.975;
 }
 
 .gold-button {
-  background: linear-gradient(135deg, #f0cf8c 0%, var(--accent-gold) 65%, #d6aa61 100%);
-  color: #131726;
-  box-shadow: 0 10px 30px rgba(232, 194, 122, 0.2);
-  transition: transform 200ms ease, filter 200ms ease, box-shadow 200ms ease;
+  background: linear-gradient(135deg, #f6daa0 0%, var(--accent-gold) 58%, #d2a458 100%);
+  color: #111524;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 242, 0.55),
+    0 12px 34px rgba(232, 194, 122, 0.24),
+    0 2px 6px rgba(4, 6, 14, 0.4);
+  transition:
+    scale 140ms ease-out,
+    filter 180ms ease,
+    box-shadow 180ms ease;
 }
 
-.gold-button:hover {
+.gold-button:hover:not(:disabled) {
   filter: brightness(1.06);
-  box-shadow: 0 14px 36px rgba(232, 194, 122, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 242, 0.7),
+    0 16px 42px rgba(232, 194, 122, 0.34),
+    0 4px 10px rgba(4, 6, 14, 0.42);
 }
 
-.gold-button:active {
-  transform: translateY(1px);
+.gold-button:active:not(:disabled) {
+  scale: 0.975;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gold-button {
-    transition: filter 120ms ease;
+  .glass-pill:active:not(:disabled),
+  .gold-button:active:not(:disabled) {
+    scale: 1;
   }
-  .gold-button:active {
-    transform: none;
+}
+
+/* Strengthen subtle edges for users requesting higher contrast */
+@media (prefers-contrast: more) {
+  :root {
+    --text-muted: #e6dac4;
+    --text-subtle: #d4c6ad;
+    --border-hairline: rgba(232, 194, 122, 0.55);
+    --card-border: rgba(232, 194, 122, 0.65);
+  }
+  .glass-pill {
+    border-color: rgba(232, 194, 122, 0.6);
+  }
+}
+
+/* Forced Colors Mode safety (Windows High Contrast) */
+@media (forced-colors: active) {
+  .observatory-panel,
+  .observatory-plate,
+  .atlas-stage-plate,
+  .glass-pill,
+  .gold-button,
+  dialog.memory-dialog {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .gold-button {
+    border-width: 2px;
+    border-color: Highlight;
+  }
+
+  .atlas-corner {
+    border-color: CanvasText;
+  }
+
+  .star-pulse-ring {
+    border: 2px solid Highlight;
   }
 }
